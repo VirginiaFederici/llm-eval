@@ -1,0 +1,97 @@
+# =====================================================================
+# SEMANA 4: GitHub Actions — Quality Gate para LLM Evals
+#
+# Se ejecuta en cada Pull Request que toca:
+#   - prompts o configuraciones de eval
+#   - el dataset golden
+#   - los scripts de evaluación
+#
+# Si alguna métrica baja del umbral, el PR no puede mergearse.
+# =====================================================================
+
+name: LLM Eval Quality Gate
+
+on:
+  pull_request:
+    paths:
+      - "datasets/**"
+      - "semana2-deepeval/**"
+      - "semana3-ragas/**"
+      - "semana4-cicd/**"
+      - "semana1-promptfoo/promptfooconfig.yaml"
+
+  # También permite correrlo manualmente desde la UI de GitHub
+  workflow_dispatch:
+
+jobs:
+  # ── Job 1: Eval con Promptfoo (rápido, sin Python) ──────────────────
+  promptfoo-eval:
+    name: Promptfoo — comparar prompts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar Promptfoo
+        run: npm install -g promptfoo
+
+      - name: Correr evaluación
+        working-directory: semana1-promptfoo
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: promptfoo eval --no-cache --output results.json
+
+      - name: Subir resultados como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: promptfoo-results
+          path: semana1-promptfoo/results.json
+
+  # ── Job 2: Quality gate con DeepEval (Python) ─────────────────────
+  deepeval-gate:
+    name: DeepEval — quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: |
+          pip install deepeval
+
+      - name: Correr quality gate
+        working-directory: semana4-cicd
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python umbral_eval.py
+
+  # ── Job 3: RAGAS eval (solo en PRs que tocan el RAG) ─────────────
+  ragas-eval:
+    name: RAGAS — pipeline RAG
+    runs-on: ubuntu-latest
+    if: contains(github.event.pull_request.labels.*.name, 'rag-change')
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: |
+          pip install ragas datasets langchain-openai
+
+      - name: Correr eval RAG
+        working-directory: semana3-ragas
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python eval_rag.py

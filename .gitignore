@@ -1,0 +1,28 @@
+# Entorno virtual de Python
+.venv/
+venv/
+env/
+
+# Variables de entorno con secretos (¡NO subir API keys!)
+.env
+*.env
+!.env.example
+
+# Cachés de Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Resultados / outputs de evaluaciones
+.promptfoo/
+promptfoo-results*.json
+deepeval-cache.json
+.deepeval/
+*.log
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

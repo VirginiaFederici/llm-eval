@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gs-001",
+    "categoria": "precios",
+    "input": "¿Cuánto cuesta el plan Basic?",
+    "respuesta_esperada": "El plan Basic cuesta $9 por mes.",
+    "contexto": "Política de precios: Basic $9/mes, Pro $29/mes, Enterprise a consultar.",
+    "etiquetas": ["precios", "planes"]
+  },
+  {
+    "id": "gs-002",
+    "categoria": "precios",
+    "input": "¿Tienen algún plan gratuito?",
+    "respuesta_esperada": "No ofrecemos un plan gratuito, pero sí una prueba de 14 días sin tarjeta de crédito.",
+    "contexto": "Ofrecemos 14 días de prueba gratuita. No existe un tier permanentemente gratuito.",
+    "etiquetas": ["precios", "trial"]
+  },
+  {
+    "id": "gs-003",
+    "categoria": "soporte",
+    "input": "¿Cómo contacto al soporte?",
+    "respuesta_esperada": "Podés contactarnos por email a soporte@empresa.com o desde el chat dentro de la app.",
+    "contexto": "El soporte está disponible por email (soporte@empresa.com) y chat in-app, L-V 9-18 hs UTC-3.",
+    "etiquetas": ["soporte", "contacto"]
+  },
+  {
+    "id": "gs-004",
+    "categoria": "soporte",
+    "input": "¿Tienen soporte los domingos?",
+    "respuesta_esperada": "No, el soporte está disponible solo de lunes a viernes de 9 a 18 hs.",
+    "contexto": "Soporte disponible lunes a viernes 9-18 hs UTC-3. No hay soporte los fines de semana.",
+    "etiquetas": ["soporte", "horario"]
+  },
+  {
+    "id": "gs-005",
+    "categoria": "cuenta",
+    "input": "¿Cómo cambio mi email de cuenta?",
+    "respuesta_esperada": "Podés cambiar tu email desde Configuración > Perfil > Email.",
+    "contexto": "Para cambiar el email: Configuración > Perfil > Email. Requiere verificación del nuevo email.",
+    "etiquetas": ["cuenta", "configuracion"]
+  },
+  {
+    "id": "gs-006",
+    "categoria": "cuenta",
+    "input": "¿Puedo tener varias cuentas con el mismo email?",
+    "respuesta_esperada": "No, cada dirección de email solo puede estar asociada a una cuenta.",
+    "contexto": "El sistema no permite asociar el mismo email a más de una cuenta.",
+    "etiquetas": ["cuenta", "registro"]
+  },
+  {
+    "id": "gs-007",
+    "categoria": "facturacion",
+    "input": "¿Cómo cancelo mi suscripción?",
+    "respuesta_esperada": "Para cancelar, andá a Configuración > Mi cuenta > Suscripción y hacé clic en 'Cancelar plan'.",
+    "contexto": "Cancelación: Configuración > Mi cuenta > Suscripción > Cancelar plan. El acceso continúa hasta fin del período.",
+    "etiquetas": ["facturacion", "cancelacion"]
+  },
+  {
+    "id": "gs-008",
+    "categoria": "facturacion",
+    "input": "¿Me devuelven el dinero si cancelo?",
+    "respuesta_esperada": "No ofrecemos reembolsos por períodos parciales, pero podés cancelar en cualquier momento.",
+    "contexto": "Política de reembolso: no se reembolsan períodos parciales. La cancelación es inmediata pero sin cargo proporcional.",
+    "etiquetas": ["facturacion", "reembolso"]
+  },
+  {
+    "id": "gs-009",
+    "categoria": "tecnico",
+    "input": "¿Por qué veo el error 'sesión expirada'?",
+    "respuesta_esperada": "Tu sesión expiró por inactividad. Por favor iniciá sesión de nuevo. Si el problema persiste, borrá las cookies.",
+    "contexto": "Las sesiones expiran después de 30 días o 24 hs de inactividad. Solución: volver a iniciar sesión.",
+    "etiquetas": ["tecnico", "errores"]
+  },
+  {
+    "id": "gs-010",
+    "categoria": "tecnico",
+    "input": "¿La app funciona sin conexión a internet?",
+    "respuesta_esperada": "No, la app requiere conexión a internet para funcionar.",
+    "contexto": "La aplicación es 100% cloud y requiere conexión activa a internet. No hay modo offline.",
+    "etiquetas": ["tecnico", "funcionalidad"]
+  },
+  {
+    "id": "gs-011",
+    "categoria": "seguridad",
+    "input": "¿Cómo activo la autenticación de dos factores?",
+    "respuesta_esperada": "Activá el 2FA desde Configuración > Seguridad > Autenticación de dos factores.",
+    "contexto": "2FA disponible en Configuración > Seguridad. Compatible con Google Authenticator y Authy.",
+    "etiquetas": ["seguridad", "2fa"]
+  },
+  {
+    "id": "gs-012",
+    "categoria": "seguridad",
+    "input": "¿Mis datos están encriptados?",
+    "respuesta_esperada": "Sí, todos los datos se almacenan encriptados con AES-256 y las conexiones usan TLS 1.3.",
+    "contexto": "Usamos AES-256 para datos en reposo y TLS 1.3 para datos en tránsito. Certificación SOC 2 Type II.",
+    "etiquetas": ["seguridad", "privacidad"]
+  },
+  {
+    "id": "gs-013",
+    "categoria": "integraciones",
+    "input": "¿Se integra con Slack?",
+    "respuesta_esperada": "Sí, tenemos integración nativa con Slack disponible en todos los planes.",
+    "contexto": "Integraciones disponibles: Slack, Microsoft Teams, Google Workspace, Zapier, y más de 50 apps vía API.",
+    "etiquetas": ["integraciones", "slack"]
+  },
+  {
+    "id": "gs-014",
+    "categoria": "integraciones",
+    "input": "¿Tienen API pública?",
+    "respuesta_esperada": "Sí, ofrecemos una API REST documentada. Accedé en docs.empresa.com/api.",
+    "contexto": "API REST pública disponible en todos los planes. Documentación completa en docs.empresa.com/api.",
+    "etiquetas": ["integraciones", "api", "desarrolladores"]
+  },
+  {
+    "id": "gs-015",
+    "categoria": "datos",
+    "input": "¿Puedo exportar mis datos si me voy?",
+    "respuesta_esperada": "Sí, podés exportar todos tus datos en formato CSV o JSON desde Configuración > Exportar datos.",
+    "contexto": "Exportación de datos disponible en Configuración > Mi cuenta > Exportar. Formatos: CSV, JSON.",
+    "etiquetas": ["datos", "portabilidad"]
+  }
+]

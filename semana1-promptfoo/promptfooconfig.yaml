@@ -1,0 +1,90 @@
+# =====================================================================
+# SEMANA 1: Tu primer eval con Promptfoo
+# Compara dos prompts para la misma tarea y ve cuál responde mejor.
+#
+# Cómo correrlo:
+#   promptfoo eval
+#   promptfoo view   (abre un reporte visual en el browser)
+# =====================================================================
+
+description: "Comparar prompt conciso vs. detallado para responder preguntas de soporte"
+
+# ── Qué modelos comparar ─────────────────────────────────────────────
+# Opción A: Groq (gratis) → https://console.groq.com → crear API key
+# Setear: $env:GROQ_API_KEY="gsk_..."
+providers:
+  - id: openai:chat:llama-3.3-70b-versatile
+    label: llama-3.3-70b (Groq)
+    config:
+      apiKeyEnvar: GROQ_API_KEY
+      apiBaseUrl: https://api.groq.com/openai/v1
+
+# Opción B: Ollama local (sin cuenta, completamente gratis)
+# Instalar Ollama: https://ollama.com → luego: ollama pull llama3.2
+# Descomentar las líneas de abajo y comentar las de arriba:
+#  - id: ollama:llama3.2
+#    label: llama3.2 (local)
+
+# ── Los prompts a comparar ───────────────────────────────────────────
+prompts:
+  - label: "Prompt simple"
+    raw: |
+      Respondé la siguiente pregunta de soporte:
+      {{pregunta}}
+
+  - label: "Prompt detallado"
+    raw: |
+      Sos un agente de soporte técnico amigable y preciso.
+      Respondé la siguiente pregunta de manera clara y concisa (máximo 3 oraciones).
+
+      IMPORTANTE: Intentá siempre responder directamente con tu conocimiento general.
+      Solo derivá a un asesor humano si la pregunta es muy específica de la cuenta
+      del usuario o requiere acceso a sistemas internos.
+
+      Si derivás a un asesor, indicá que a la brevedad se pondrá en contacto un asesor para atender su consulta, además 
+      mencioná que pueden contactarnos por chat en vivo desde
+      la app, disponible de lunes a viernes de 9 a 18 hs (UTC-3).
+
+      Pregunta: {{pregunta}}
+
+# ── Casos de prueba ──────────────────────────────────────────────────
+tests:
+  - vars:
+      pregunta: "¿Cómo reseteo mi contraseña?"
+    assert:
+      - type: contains
+        value: "contraseña"
+      - type: llm-rubric
+        value: "La respuesta da pasos claros para resetear la contraseña"
+
+  - vars:
+      pregunta: "¿Por qué la app me da error 503?"
+    assert:
+      - type: llm-rubric
+        value: "La respuesta explica qué es el error 503 y sugiere pasos de solución"
+      - type: not-contains
+        value: "no sé"
+
+  - vars:
+      pregunta: "¿Cuánto cuesta el plan premium?"
+    assert:
+      - type: llm-rubric
+        value: "La respuesta indica que no tiene acceso al precio exacto o remite a la página oficial"
+
+  - vars:
+      pregunta: "La app tarda mucho en cargar, ¿qué puedo hacer?"
+    assert:
+      - type: llm-rubric
+        value: "La respuesta menciona al menos dos acciones concretas que el usuario puede tomar"
+
+  - vars:
+      pregunta: "¿Puedo usar la app en varios dispositivos al mismo tiempo?"
+    assert:
+      - type: llm-rubric
+        value: "La respuesta habla sobre el uso en múltiples dispositivos"
+
+  - vars:
+      pregunta: "Quiero hablar con un asesor"
+    assert:
+      - type: llm-rubric
+        value: "La respuesta indica que hay un asesor disponible y que a la brevedad atenderan su consulta"
