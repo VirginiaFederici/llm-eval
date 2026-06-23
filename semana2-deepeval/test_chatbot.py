@@ -81,7 +81,8 @@ def test_sin_alucinacion():
         input="¿Tienen soporte los sábados?",
         # Respuesta que INVENTA información (alucinación) → debería fallar
         actual_output="Sí, tenemos soporte los sábados de 10:00 a 14:00 hs con tiempo de respuesta de 1 hora.",
-        retrieval_context=contexto,
+        # HallucinationMetric compara contra `context` (la verdad), no `retrieval_context`
+        context=contexto,
     )
     assert_test(test_case, [hallucination])
 
